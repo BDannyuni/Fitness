@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#060d07">
+  <title>Comidas de Brandon 🥗</title>
+  <link rel="stylesheet" href="assets/css/app.css">
+  <style>
+    body { padding-top: 0; padding-bottom: 20px; }
+    .mama-page { padding: 16px; max-width: 520px; margin: 0 auto; }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: .88rem;
+      margin-bottom: 16px;
+      text-decoration: none;
+      background: var(--green-pale);
+      border: 1px solid var(--green-border);
+      padding: 8px 16px;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+<div class="mama-page">
+  <a href="index.html" class="back-btn">← App principal</a>
+  <div id="mama-root"></div>
+</div>
+<script src="assets/js/data.js"></script>
+<script>
+function escapar(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function render() {
+  const manana = new Date(); manana.setDate(manana.getDate() + 1);
+  const diaSem = manana.getDay();
+
+  let dieta = DIETA_DEFAULT;
+  try {
+    const saved = JSON.parse(localStorage.getItem('fitbrandon_v1') || '{}');
+    if (saved.dieta) dieta = saved.dieta;
+  } catch {}
+
+  const diaData = dieta[diaSem];
+  const tipoBadge = { gym: '🏋️ Gym', futbol: '⚽ Fútbol', descanso: '😴 Descanso' };
+
+  let html = `
+    <div class="mama-header">
+      <h2>Comidas de Brandon 🍽️</h2>
+      <p>Mañana ${DIAS_NOMBRE[diaSem]} — ${tipoBadge[diaData.tipo]}</p>
+    </div>`;
+
+  if (diaData.ayunas) {
+    html += `<div class="mama-card">
+      <div class="mama-hora">🌿 Ayunas — antes del gym</div>
+      <div class="mama-titulo">Jugo Verde</div>
+      <div class="mama-desc">${escapar(JUGO_VERDE.desc)}</div>
+    </div>`;
+  }
+
+  [
+    { hora: '☀️ Desayuno — camino al trabajo', data: diaData.desayuno },
+    { hora: '🕐 Comida — ~1:00 pm',            data: diaData.comida },
+    { hora: '🍎 Merienda — 4–5 pm',            data: { titulo: diaData.merienda, desc: '' } },
+    { hora: '🌙 Cena — 8–10 pm',               data: diaData.cena },
+  ].forEach(c => {
+    const titulo = typeof c.data === 'string' ? c.data : c.data.titulo;
+    const desc   = typeof c.data === 'string' ? '' : (c.data.desc || '');
+    html += `<div class="mama-card">
+      <div class="mama-hora">${c.hora}</div>
+      <div class="mama-titulo">${escapar(titulo)}</div>
+      ${desc ? `<div class="mama-desc">${escapar(desc)}</div>` : ''}
+    </div>`;
+  });
+
+  if (diaData.nota) {
+    html += `<div class="pdf-nota">💡 ${escapar(diaData.nota)}</div>`;
+  }
+
+  document.getElementById('mama-root').innerHTML = html;
+}
+
+render();
+</script>
+</body>
+</html>

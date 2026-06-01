@@ -1,0 +1,27 @@
+{
+  "name": "FitBrandon",
+  "short_name": "FitBrandon",
+  "description": "Tracker de gym, dieta y nutrición",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f0faf4",
+  "theme_color": "#1b4332",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Vista de Mamá",
+      "short_name": "Mamá",
+      "description": "Ver comidas de mañana",
+      "url": "./mama.html",
+      "icons": [{ "src": "assets/icons/icon.svg", "sizes": "any" }]
+    }
+  ]
+}
